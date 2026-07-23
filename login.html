@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | StealthByte</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+    <div class="auth-card">
+        <div class="icon-placeholder">
+            <img src="lock-icon.png" alt="Lock Icon" onerror="this.style.display='none'">
+        </div>
+        <h2>Welcome Back</h2>
+        <p style="color: #a0aec0; margin-bottom: 20px;">StealthByte Sign In</p>
+
+        <!-- NO action or method attribute here! -->
+        <form id="loginForm">
+            <div class="input-group">
+                <label>EMAIL ADDRESS</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>PASSWORD</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="checkbox-group" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <label style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" name="remember_me"> Remember me
+                </label>
+                <a href="forgot-password.html" style="color: #007bff; text-decoration: none;">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="button full-width">SIGN IN →</button>
+        </form>
+
+        <p class="auth-footer">Don't have an account? <a href="signup.html">Create one now</a></p>
+    </div>
+
+    <!-- Script tag inside <body> at the bottom -->
+    <script src="script.js"></script>
+</body>
+</html>

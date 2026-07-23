@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+bank_system.db
+.env

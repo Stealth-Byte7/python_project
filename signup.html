@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | StealthByte</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+    <div class="auth-card">
+        <div class="icon-placeholder">
+            <img src="stealthbyte/favicon.png" alt="User Icon" onerror="this.style.display='none'">
+        </div>
+        <h2>Create Account</h2>
+
+        <!-- Removed action="/signup" and method="POST" so script.js handles submission -->
+        <form id="signupForm">
+            <div class="form-row">
+                <div class="input-group">
+                    <label>FIRST NAME</label>
+                    <input type="text" name="first_name" placeholder="First name" required>
+                </div>
+                <div class="input-group">
+                    <label>LAST NAME</label>
+                    <input type="text" name="last_name" placeholder="Last name" required>
+                </div>
+            </div> 
+
+            <div class="input-group">
+                <label>EMAIL ADDRESS</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>PASSWORD</label>
+                <input type="password" name="password" minlength="6" placeholder="At least 6 characters" required>
+            </div>
+
+            <div class="input-group">
+                <label>CONFIRM PASSWORD</label>
+                <input type="password" name="confirm_password" minlength="6" placeholder="Re-enter your password" required>
+            </div>
+
+            <div class="checkbox-group">
+                <label style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="terms" required> I agree to the Terms & Conditions
+                </label>
+            </div>
+
+            <button type="submit" class="button full-width">CREATE ACCOUNT →</button>
+        </form>
+
+        <p class="auth-footer">Already have an account? <a href="login.html">Sign In</a></p>
+    </div>
+
+    <!-- Script tag placed correctly inside <body> -->
+    <script src="script.js"></script>
+</body>
+</html>

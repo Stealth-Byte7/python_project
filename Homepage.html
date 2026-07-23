@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | StealthByte</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">StealthByte</div>
+        <div class="nav-links">
+            <a href="#" class="btn-logout" id="logoutBtn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Main Dashboard Card -->
+        <div class="auth-card dashboard-card">
+            <div class="user-welcome">
+                <h2 id="userGreeting">Welcome Back, User</h2>
+                <span class="account-badge">Acc No: <strong id="accNumDisplay">#--</strong></span>
+            </div>
+
+            <div class="balance-section">
+                <p>Total Available Balance</p>
+                <h1 id="balanceDisplay" class="balance-amount">$0.00</h1>
+            </div>
+            
+            <!-- Quick Action Buttons -->
+            <div class="action-grid">
+                <button class="button action-btn" onclick="openModal('depositModal')">Deposit</button>
+                <button class="button action-btn" onclick="openModal('withdrawModal')">Withdraw</button>
+                <button class="button action-btn" onclick="openModal('transferModal')">Transfer</button>
+                <button class="button action-btn secondary" onclick="openModal('passwordModal')">Security</button>
+            </div>
+        </div>
+
+        <!-- Transaction History Table -->
+        <div class="auth-card history-card">
+            <h3>Recent Transactions</h3>
+            <div class="table-wrapper">
+                <table class="tx-table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Target / Details</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="txHistoryBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: #a0aec0;">Loading history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS FOR BANKING OPERATIONS -->
+
+    <!-- Deposit Modal -->
+    <div id="depositModal" class="modal">
+        <div class="modal-content auth-card">
+            <span class="close-btn" onclick="closeModal('depositModal')">&times;</span>
+            <h3>Deposit Funds</h3>
+            <form id="depositForm" style="margin-top: 15px;">
+                <div class="input-group">
+                    <label>AMOUNT ($)</label>
+                    <input type="number" id="depositAmount" step="0.01" min="1" placeholder="Enter amount" required>
+                </div>
+                <button type="submit" class="button full-width">CONFIRM DEPOSIT</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content auth-card">
+            <span class="close-btn" onclick="closeModal('withdrawModal')">&times;</span>
+            <h3>Withdraw Funds</h3>
+            <form id="withdrawForm" style="margin-top: 15px;">
+                <div class="input-group">
+                    <label>AMOUNT ($)</label>
+                    <input type="number" id="withdrawAmount" step="0.01" min="1" placeholder="Enter amount" required>
+                </div>
+                <button type="submit" class="button full-width">CONFIRM WITHDRAWAL</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Transfer Modal -->
+    <div id="transferModal" class="modal">
+        <div class="modal-content auth-card">
+            <span class="close-btn" onclick="closeModal('transferModal')">&times;</span>
+            <h3>Transfer Money</h3>
+            <form id="transferForm" style="margin-top: 15px;">
+                <div class="input-group">
+                    <label>RECIPIENT ACCOUNT NO</label>
+                    <input type="number" id="transferTarget" placeholder="e.g. 2" required>
+                </div>
+                <div class="input-group">
+                    <label>AMOUNT ($)</label>
+                    <input type="number" id="transferAmount" step="0.01" min="1" placeholder="Enter amount" required>
+                </div>
+                <button type="submit" class="button full-width">SEND TRANSFER →</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content auth-card">
+            <span class="close-btn" onclick="closeModal('passwordModal')">&times;</span>
+            <h3>Change Password</h3>
+            <form id="passwordForm" style="margin-top: 15px;">
+                <div class="input-group">
+                    <label>CURRENT PASSWORD</label>
+                    <input type="password" id="oldPassword" required>
+                </div>
+                <div class="input-group">
+                    <label>NEW PASSWORD</label>
+                    <input type="password" id="newPassword" minlength="6" required>
+                </div>
+                <button type="submit" class="button full-width">UPDATE PASSWORD</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
